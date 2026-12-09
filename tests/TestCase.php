@@ -18,13 +18,19 @@ use Filament\Tables\TablesServiceProvider;
 use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
+use Illuminate\Testing\PendingCommand;
 use Livewire\LivewireServiceProvider;
+use LogicException;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Override;
+use RuntimeException;
 use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 abstract class TestCase extends Orchestra
 {
+    /**
+     * @throws RuntimeException
+     */
     #[Override]
     protected function setUp(): void
     {
@@ -32,6 +38,18 @@ abstract class TestCase extends Orchestra
 
         Blade::anonymousComponentPath(__DIR__ . '/views', 'guides');
         View::addNamespace('guides', __DIR__ . '/views');
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $parameters
+     *
+     * @throws LogicException
+     */
+    public function artisan($command, $parameters = []): PendingCommand
+    {
+        $pending = parent::artisan($command, $parameters);
+
+        return $pending instanceof PendingCommand ? $pending : throw new LogicException('Expected a pending command.');
     }
 
     #[Override]

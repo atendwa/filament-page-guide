@@ -49,7 +49,10 @@ it('derives the guide heading from the page heading', function () use ($makePage
 });
 
 it('reads an HTML page heading as plain text', function (): void {
-    $page = (new GuidedPage('guides::widgets', new HtmlString('<span>Widgets</span>')));
+    $page = (new GuidedPage(
+        'guides::widgets',
+        new HtmlString('<span>Widgets</span>'),
+    ));
 
     expect($page->getPageGuideHeading())->toBe('Widgets Guide');
 });

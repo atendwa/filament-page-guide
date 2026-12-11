@@ -4,22 +4,23 @@ declare(strict_types=1);
 
 use Atendwa\PageGuide\Concerns\HasPageGuide;
 use Atendwa\PageGuide\Tests\Fixtures\GuidedPage;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 
 $makePage = fn (?string $guide): object => new readonly class($guide)
 {
     use HasPageGuide;
 
-    public function __construct(private ?string $guide) {}
+    public function __construct(private ?string $guide, private string|Htmlable $heading = 'Widgets') {}
 
     public function getPageGuide(): ?string
     {
         return $this->guide;
     }
 
-    public function getHeading(): string
+    public function getHeading(): string|Htmlable
     {
-        return 'Widgets';
+        return $this->heading;
     }
 };
 

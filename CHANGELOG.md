@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2.0.0)
+## 2.0.0 (2026-12-11)
 
 - Breaking: `getPageGuideContent()`, `getPageGuideHeading()` and `getPageGuideIcon()` are `pageGuideContent()`,
   `pageGuideHeading()` and `pageGuideIcon()`. A page that overrides one of them renames its override. `getPageGuide()`

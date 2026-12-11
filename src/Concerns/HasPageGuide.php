@@ -17,12 +17,12 @@ trait HasPageGuide
         return null;
     }
 
-    public function getPageGuideContent(): ViewContract|string|null|Htmlable
+    public function pageGuideContent(): ViewContract|string|null|Htmlable
     {
         return $this->resolvePageGuideView();
     }
 
-    public function getPageGuideHeading(): string
+    public function pageGuideHeading(): string
     {
         $heading = $this->getHeading();
 
@@ -31,7 +31,7 @@ trait HasPageGuide
         return $title . ' Guide';
     }
 
-    public function getPageGuideIcon(): string
+    public function pageGuideIcon(): string
     {
         return 'heroicon-o-book-open';
     }
@@ -67,10 +67,10 @@ trait HasPageGuide
     {
         return Action::make('view-page-guide')->modalWidth('screen')
             ->visible($this->hasPageGuide())->icon('heroicon-o-book-open')
-            ->modalHeading($this->getPageGuideHeading())->color('gray')
+            ->modalHeading($this->pageGuideHeading())->color('gray')
             ->modalSubmitAction(action: false)->modalIconColor('info')
-            ->modalContent(fn () => $this->getPageGuideContent())->modal()
-            ->label('Guide')->modalIcon($this->getPageGuideIcon())
+            ->modalContent(fn () => $this->pageGuideContent())->modal()
+            ->label('Guide')->modalIcon($this->pageGuideIcon())
             ->modalCancelAction(fn (Action $action): Action => $action
                 ->extraAttributes(['class' => 'guide-close-btn'])
                 ->icon('heroicon-o-x-mark')

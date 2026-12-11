@@ -87,8 +87,8 @@ Write the guide with the component the package provides:
 
 | Method | Effect |
 |---|---|
-| `getPageGuideHeading()` | modal heading; defaults to the page heading followed by "Guide" |
-| `getPageGuideIcon()` | modal icon; defaults to `heroicon-o-book-open` |
+| `pageGuideHeading()` | modal heading; defaults to the page heading followed by "Guide" |
+| `pageGuideIcon()` | modal icon; defaults to `heroicon-o-book-open` |
 
 ## Testing
 

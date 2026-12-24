@@ -49,7 +49,7 @@ class PageGuidePlugin implements Plugin
     {
         $css = Css::make(
             'page-guide-styles',
-            __DIR__ . '/../../resources/css/page-guide.css',
+            __DIR__ . '/../../resources/dist/page-guide.css',
         );
 
         FilamentAsset::register([$css], package: 'atendwa/filament-page-guide');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Atendwa\PageGuide\Concerns;
 
 use Filament\Actions\Action;
+use Filament\Support\Enums\Width;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\View;
@@ -28,12 +29,17 @@ trait HasPageGuide
 
         $title = $heading instanceof Htmlable ? strip_tags($heading->toHtml()) : $heading;
 
-        return $title . ' Guide';
+        return __('page-guide::page-guide.heading', ['page' => $title]);
     }
 
     public function pageGuideIcon(): string
     {
         return 'heroicon-o-book-open';
+    }
+
+    public function pageGuideWidth(): Width|string
+    {
+        return Width::Screen;
     }
 
     public function hasPageGuide(): bool
@@ -65,16 +71,16 @@ trait HasPageGuide
      */
     protected function pageGuideAction(): Action
     {
-        return Action::make('view-page-guide')->modalWidth('screen')
+        return Action::make('view-page-guide')->modalWidth($this->pageGuideWidth())
             ->visible($this->hasPageGuide())->icon('heroicon-o-book-open')
             ->modalHeading($this->pageGuideHeading())->color('gray')
             ->modalSubmitAction(action: false)->modalIconColor('info')
             ->modalContent(fn () => $this->pageGuideContent())->modal()
-            ->label('Guide')->modalIcon($this->pageGuideIcon())
+            ->label(__('page-guide::page-guide.button'))->modalIcon($this->pageGuideIcon())
             ->modalCancelAction(fn (Action $action): Action => $action
                 ->extraAttributes(['class' => 'guide-close-btn'])
                 ->icon('heroicon-o-x-mark')
-                ->label('Close')
+                ->label(__('page-guide::page-guide.close'))
             );
     }
 

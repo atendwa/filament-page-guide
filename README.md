@@ -1,19 +1,17 @@
-# atendwa/filament-page-guide
+# Page Guide for Filament
 
-[![PHP](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/php?label=php&color=777BB4)](composer.json)
-[![Laravel](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/illuminate%2Fsupport?label=laravel&color=FF2D20)](composer.json)
-[![Filament](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/filament%2Ffilament?label=filament&color=FDAE4B)](composer.json)
-[![Release](https://img.shields.io/packagist/v/atendwa/filament-page-guide?label=release&color=007EC6)](https://packagist.org/packages/atendwa/filament-page-guide)
-[![Tests](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml/badge.svg?branch=develop)](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml)
-[![Quality](https://github.com/atendwa/filament-page-guide/actions/workflows/quality.yml/badge.svg?branch=develop)](https://github.com/atendwa/filament-page-guide/actions/workflows/quality.yml)
+[![Latest version](https://img.shields.io/packagist/v/atendwa/filament-page-guide?label=version)](https://packagist.org/packages/atendwa/filament-page-guide)
+[![Tests](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml/badge.svg)](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml)
+[![License](https://img.shields.io/packagist/l/atendwa/filament-page-guide)](LICENSE.md)
 
-Adds a **Guide** button to Filament pages. It opens a full-width modal that shows a Blade view explaining the page: what it
-is for, what each part means and how to use it. Guides are plain Blade views, so they live with your application and can use
-any HTML. Nothing is shown when a page has no guide, or when its view does not exist.
+Adds a **Guide** button to Filament pages. It opens a modal with a Blade view of yours that explains the page. The button
+is hidden on pages that have no guide.
+
+![A guide open over a Filament page](https://raw.githubusercontent.com/atendwa/filament-page-guide/develop/art/guide.jpg)
 
 ## Requirements
 
-PHP 8.3 or later, Laravel 12 or 13 and Filament 5.
+PHP 8.3, Laravel 12 or 13, Filament 5.
 
 ## Installation
 
@@ -21,38 +19,20 @@ PHP 8.3 or later, Laravel 12 or 13 and Filament 5.
 composer require atendwa/filament-page-guide
 ```
 
-Register the plugin on each panel that shows guides (it adds the modal's styles):
+Register the plugin on each panel that shows guides:
 
 ```php
 use Atendwa\PageGuide\Filament\PageGuidePlugin;
 
-$panel->plugins([
-    PageGuidePlugin::make(),
-]);
+$panel->plugin(PageGuidePlugin::make());
 ```
 
-Then run `php artisan filament:assets` so the stylesheet is published.
-
-## Configuration
-
-Both are off by default. Set them on the plugin:
-
-```php
-PageGuidePlugin::make()
-    ->footer(['Kind regards,', 'The support team', 'support@example.com'])
-    ->decoration('components.guide-artwork');
-```
-
-- `footer()` takes lines shown at the bottom of every guide (empty lines are skipped). The first line is emphasised.
-- `decoration()` takes the name of a Blade component rendered beside the guide on large screens (for example an
-  illustration). It receives a `class` attribute to fill the space.
-
-The plugin stores both in the `page-guide.footer` and `page-guide.decoration` config keys, so they can also be set with
-`config([...])` in a service provider.
+The stylesheet is published with Filament's own assets. If your app does not run `php artisan filament:upgrade` after
+Composer updates, run `php artisan filament:assets`. A custom theme is not needed.
 
 ## Usage
 
-Use the trait on any Filament page (list, view, custom pages) and name the guide view:
+Add the trait to a page, name the guide view, and put the button in the header actions:
 
 ```php
 use Atendwa\PageGuide\Concerns\HasPageGuide;
@@ -65,42 +45,78 @@ class ListOrders extends ListRecords
     {
         return 'guides.orders';
     }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            $this->pageGuideAction(),
+            CreateAction::make(),
+        ];
+    }
 }
 ```
 
-The trait adds the button through the page's `actions()`. If your page builds its own header actions, include
-`$this->pageGuideAction()` where you want the button.
-
-Write the guide with the component the package provides:
+Write the guide in `resources/views/guides/orders.blade.php`:
 
 ```blade
-{{-- resources/views/guides/orders.blade.php --}}
 <x-pageguide::partials.guide title="Working with orders">
     <p>Orders appear here as soon as they are paid.</p>
+
     <ul>
-        <li><strong>Status:</strong> where the order is in fulfilment.</li>
+        <li><strong>Packing:</strong> someone is preparing the parcel.</li>
     </ul>
 </x-pageguide::partials.guide>
 ```
 
-## Extending
+Headings, lists, links and tables are styled for you, in light and dark mode.
 
-| Method | Effect |
+## Configuration
+
+### Every guide
+
+```php
+PageGuidePlugin::make()
+    ->footer(['Need more help?', 'support@example.com'])
+    ->decoration('components.guide-artwork');
+```
+
+- `footer()`: lines shown under every guide. The first is emphasised.
+- `decoration()`: a Blade component shown beside the guide on large screens. It receives a `class` that fills the space.
+
+Both are shared by all panels. They can also be set in `config/page-guide.php`:
+
+```bash
+php artisan vendor:publish --tag=page-guide-config
+```
+
+### One page
+
+Override these methods on the page:
+
+| Method | Default |
 |---|---|
-| `pageGuideHeading()` | modal heading; defaults to the page heading followed by "Guide" |
-| `pageGuideIcon()` | modal icon; defaults to `heroicon-o-book-open` |
+| `pageGuideHeading()` | the page heading followed by "Guide" |
+| `pageGuideIcon()` | `heroicon-o-book-open` |
+| `pageGuideWidth()` | `Width::Screen` |
+| `pageGuideContent()` | the view named by `getPageGuide()` |
+
+### Labels and translations
+
+```bash
+php artisan vendor:publish --tag=page-guide-translations
+```
 
 ## Testing
 
 ```bash
 composer install
-composer quality   # Pint, Rector, PHPStan (max), Pest
+composer quality   # Pint, Rector, PHPStan and Pest
 ```
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](https://github.com/atendwa/filament-page-guide/blob/develop/CHANGELOG.md).
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE.md](https://github.com/atendwa/filament-page-guide/blob/develop/LICENSE.md).

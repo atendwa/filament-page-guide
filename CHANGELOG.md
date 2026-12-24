@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 (2026-12-25)
 
 - The package ships the CSS its guides need, so they look right in a panel without a custom theme. An application's own theme
   still takes precedence.

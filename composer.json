@@ -72,7 +72,6 @@
             "cooldown": {
                 "period": "48 hours",
                 "ignore": [
-                    "strathmore/*",
                     "atendwa/*"
                 ]
             }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- The package ships the CSS its guides need, so they look right in a panel without a custom theme. An application's own theme
+  still takes precedence.
+- Labels can be translated, and `pageGuideWidth()` changes the modal's width.
+- The config and translations can be published.
+- The README shows the button in `getHeaderActions()`. The trait's `actions()` method, which it used to point to, is not
+  called by Filament.
+
 ## 2.0.0 (2026-12-11)
 
 - Breaking: `getPageGuideContent()`, `getPageGuideHeading()` and `getPageGuideIcon()` are `pageGuideContent()`,

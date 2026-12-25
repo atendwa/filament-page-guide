@@ -1,0 +1,13 @@
+{
+  "title": "Page Guide documentation",
+  "slug": "filament-page-guide",
+  "mode": "documentation",
+  "summary": "A Guide button for Filament pages, and what to know before you change it.",
+  "color": "rose",
+  "source": ["src", "config", "resources", "tests", "composer.json", "package.json", "README.md"],
+  "reader_knows": ["laravel", "filament"],
+  "parts": [
+    { "title": "Start here", "chapters": ["what-it-is", "from-button-to-guide"] },
+    { "title": "Before you change something", "chapters": ["traps", "releasing"] }
+  ]
+}

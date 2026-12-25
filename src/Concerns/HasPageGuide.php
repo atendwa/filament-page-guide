@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Atendwa\PageGuide\Concerns;
 
 use Filament\Actions\Action;
+use Filament\Support\Enums\Width;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\View;
@@ -17,21 +18,28 @@ trait HasPageGuide
         return null;
     }
 
-    public function getPageGuideContent(): ViewContract|string|null|Htmlable
+    public function pageGuideContent(): ViewContract|string|null|Htmlable
     {
         return $this->resolvePageGuideView();
     }
 
-    public function getPageGuideHeading(): string
+    public function pageGuideHeading(): string
     {
         $heading = $this->getHeading();
 
-        return ($heading instanceof Htmlable ? strip_tags($heading->toHtml()) : $heading) . ' Guide';
+        $title = $heading instanceof Htmlable ? strip_tags($heading->toHtml()) : $heading;
+
+        return __('page-guide::page-guide.heading', ['page' => $title]);
     }
 
-    public function getPageGuideIcon(): string
+    public function pageGuideIcon(): string
     {
         return 'heroicon-o-book-open';
+    }
+
+    public function pageGuideWidth(): Width|string
+    {
+        return Width::Screen;
     }
 
     public function hasPageGuide(): bool
@@ -39,6 +47,11 @@ trait HasPageGuide
         $name = $this->getPageGuide();
 
         return filled($name) && view()->exists($name);
+    }
+
+    public function isMissingPageGuide(): bool
+    {
+        return ! $this->hasPageGuide();
     }
 
     /**
@@ -58,26 +71,25 @@ trait HasPageGuide
      */
     protected function pageGuideAction(): Action
     {
-        return Action::make('view-page-guide')->modalWidth('screen')
+        return Action::make('view-page-guide')->modalWidth($this->pageGuideWidth())
             ->visible($this->hasPageGuide())->icon('heroicon-o-book-open')
-            ->modalHeading($this->getPageGuideHeading())->color('gray')
+            ->modalHeading($this->pageGuideHeading())->color('gray')
             ->modalSubmitAction(action: false)->modalIconColor('info')
-            ->modalContent(fn () => $this->getPageGuideContent())->modal()
-            ->label('Guide')->modalIcon($this->getPageGuideIcon())
-            ->modalCancelAction(
-                fn (Action $action): Action => $action
-                    ->extraAttributes(['class' => 'guide-close-btn'])
-                    ->icon('heroicon-o-x-mark')
-                    ->label('Close')
+            ->modalContent(fn () => $this->pageGuideContent())->modal()
+            ->label(__('page-guide::page-guide.button'))->modalIcon($this->pageGuideIcon())
+            ->modalCancelAction(fn (Action $action): Action => $action
+                ->extraAttributes(['class' => 'guide-close-btn'])
+                ->icon('heroicon-o-x-mark')
+                ->label(__('page-guide::page-guide.close'))
             );
     }
 
     protected function resolvePageGuideView(): ?ViewContract
     {
-        if ($this->getPageGuide() === null || ! $this->hasPageGuide()) {
+        if ($this->isMissingPageGuide()) {
             return null;
         }
 
-        return View::file(View::getFinder()->find($this->getPageGuide()));
+        return View::file(View::getFinder()->find((string) $this->getPageGuide()));
     }
 }

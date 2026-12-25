@@ -1,3 +1,19 @@
+/* Built into resources/dist with `npm run build`. The utilities go in the components layer, so an application's own
+   theme always wins over them. */
+@layer properties, theme, base, components, utilities;
+
+@import 'tailwindcss/theme' layer(theme) theme(inline reference);
+@import 'tailwindcss/utilities' layer(components) source('../views');
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline reference {
+    --color-gray-400: var(--gray-400);
+    --color-gray-900: var(--gray-900);
+}
+
 .fi-modal-content:has(.guide-modal) {
     padding-left: 1.5rem !important;
     padding-right: 1.5rem !important;

@@ -24,7 +24,7 @@ it('puts a Guide button in the page header that opens the guide', function (): v
     $action = guideAction(new OrdersPage);
     $content = $action->getModalContent();
 
-    throw_unless($content instanceof View, RuntimeException::class, 'The guide is not a view.');
+    throw_if(! $content instanceof View, RuntimeException::class, 'The guide is not a view.');
 
     expect($action->isVisible())->toBeTrue()
         ->and($action->getLabel())->toBe('Guide')
@@ -39,6 +39,15 @@ it('hides the button on a page whose guide does not exist', function (): void {
     $page->guide = 'guides::missing';
 
     expect(guideAction($page)->isVisible())->toBeFalse();
+});
+
+it('puts the icon of the page on the button and in the window', function (): void {
+    $page = new OrdersPage;
+    $page->icon = 'heroicon-o-truck';
+
+    expect(guideAction($page)->getIcon())->toBe('heroicon-o-truck')
+        ->and(guideAction($page)->getModalIcon())->toBe('heroicon-o-truck')
+        ->and(guideAction(new OrdersPage)->getIcon())->toBe('heroicon-o-book-open');
 });
 
 it('uses translated labels', function (): void {

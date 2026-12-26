@@ -1,12 +1,15 @@
 {
     "name": "atendwa/filament-page-guide",
-    "description": "A \"Guide\" button and modal for Filament pages, showing a Blade view that explains the page.",
+    "description": "Adds a Guide button to Filament pages, which opens a Blade view of yours that explains the page.",
+    "type": "library",
     "keywords": [
         "laravel",
         "filament",
         "filament-plugin",
         "help",
-        "guide"
+        "guide",
+        "documentation",
+        "modal"
     ],
     "homepage": "https://github.com/atendwa/filament-page-guide",
     "license": "MIT",
@@ -22,6 +25,8 @@
         "illuminate/support": "^12.0|^13.0"
     },
     "require-dev": {
+        "heyosseus/phpstan-sloppy": "^1.1",
+        "heyosseus/sloppy": "^1.8.4",
         "larastan/larastan": "^3.15",
         "laravel/pint": "^1.32.3",
         "nunomaduro/phpinsights": "^2.15.1",
@@ -57,9 +62,11 @@
         "quality": [
             "pint --parallel --test",
             "rector --dry-run --no-diffs",
+            "sloppy ci --fail-on=high",
             "@analyse",
             "@test"
-        ]
+        ],
+        "test:coverage": "php -d pcov.directory=src vendor/bin/pest --coverage --min=95"
     },
     "config": {
         "sort-packages": true,

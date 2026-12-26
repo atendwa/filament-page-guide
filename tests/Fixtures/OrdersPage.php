@@ -12,6 +12,8 @@ final class OrdersPage extends Page
 {
     use HasPageGuide;
 
+    public string $icon = 'heroicon-o-book-open';
+
     public string $guide = 'guides::widgets';
 
     protected static ?string $title = 'Orders';
@@ -19,6 +21,11 @@ final class OrdersPage extends Page
     public function getPageGuide(): string
     {
         return $this->guide;
+    }
+
+    public function pageGuideIcon(): string
+    {
+        return $this->icon;
     }
 
     /**

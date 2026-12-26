@@ -72,7 +72,7 @@ trait HasPageGuide
     protected function pageGuideAction(): Action
     {
         return Action::make('view-page-guide')->modalWidth($this->pageGuideWidth())
-            ->visible($this->hasPageGuide())->icon('heroicon-o-book-open')
+            ->visible($this->hasPageGuide())->icon($this->pageGuideIcon())
             ->modalHeading($this->pageGuideHeading())->color('gray')
             ->modalSubmitAction(action: false)->modalIconColor('info')
             ->modalContent(fn () => $this->pageGuideContent())->modal()

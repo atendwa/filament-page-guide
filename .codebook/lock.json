@@ -1,0 +1,22 @@
+{
+  "from-button-to-guide": {
+    "src/Concerns/HasPageGuide.php#HasPageGuide.pageGuideAction": {
+      "hash": "f7cc467ffdadeea0",
+      "code": "    /**\n     * @throws Throwable\n     */\n    protected function pageGuideAction(): Action\n    {\n        return Action::make('view-page-guide')->modalWidth($this->pageGuideWidth())\n            ->visible($this->hasPageGuide())->icon('heroicon-o-book-open')\n            ->modalHeading($this->pageGuideHeading())->color('gray')\n            ->modalSubmitAction(action: false)->modalIconColor('info')\n            ->modalContent(fn () => $this->pageGuideContent())->modal()\n            ->label(__('page-guide::page-guide.button'))->modalIcon($this->pageGuideIcon())\n            ->modalCancelAction(fn (Action $action): Action => $action\n                ->extraAttributes(['class' => 'guide-close-btn'])\n                ->icon('heroicon-o-x-mark')\n                ->label(__('page-guide::page-guide.close'))\n            );\n    }"
+    },
+    "src/Concerns/HasPageGuide.php#HasPageGuide.resolvePageGuideView": {
+      "hash": "fae96db41e55eeed",
+      "code": "    protected function resolvePageGuideView(): ?ViewContract\n    {\n        if ($this->isMissingPageGuide()) {\n            return null;\n        }\n\n        return View::file(View::getFinder()->find((string) $this->getPageGuide()));\n    }"
+    },
+    "src/Filament/PageGuidePlugin.php#PageGuidePlugin.footer": {
+      "hash": "c0d3c3a6a54fffe2",
+      "code": "    /**\n     * @param  array<int, mixed>  $lines\n     */\n    public function footer(array $lines): self\n    {\n        $footer = array_filter(\n            $lines,\n            fn (mixed $line): bool => is_string($line) && $line !== '',\n        );\n\n        config([\n            'page-guide.footer' => array_values($footer),\n        ]);\n\n        return $this;\n    }"
+    }
+  },
+  "traps": {
+    "src/Concerns/HasPageGuide.php#HasPageGuide.actions": {
+      "hash": "b2c1106d60bad8e3",
+      "code": "    /**\n     * @return array<int, Action>\n     *\n     * @throws Throwable\n     */\n    protected function actions(): array\n    {\n        return [\n            $this->pageGuideAction(),\n        ];\n    }"
+    }
+  }
+}

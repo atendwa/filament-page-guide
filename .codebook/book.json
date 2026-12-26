@@ -1,7 +1,9 @@
 {
-  "title": "Page Guide documentation",
+  "title": "Page Guide",
   "slug": "filament-page-guide",
   "mode": "documentation",
+  "type": "package",
+  "public": true,
   "summary": "A Guide button for Filament pages, and what to know before you change it.",
   "color": "rose",
   "source": ["src", "config", "resources", "tests", "composer.json", "package.json", "README.md"],

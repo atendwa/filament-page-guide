@@ -1,5 +1,10 @@
 @props(['title' => null])
 
+@php
+    $footer = \Atendwa\PageGuide\Filament\PageGuidePlugin::setting('footer');
+    $decoration = \Atendwa\PageGuide\Filament\PageGuidePlugin::setting('decoration');
+@endphp
+
 <div
     class="guide-modal mt-2 flex h-[75vh] border-y border-slate-200 bg-white xl:rounded-2xl xl:border xl:shadow-sm dark:border-white/10 dark:bg-gray-900"
 >
@@ -12,9 +17,9 @@
             {{ $slot }}
         </section>
 
-        @if (filled(config('page-guide.footer')))
+        @if (filled($footer))
             <div class="flex-shrink-0 italic">
-                @foreach (config('page-guide.footer') as $line)
+                @foreach ($footer as $line)
                     <p
                         @class(['text-lg text-slate-900 dark:text-white' => $loop->first, 'text-slate-600 dark:text-gray-400' => ! $loop->first])
                     >
@@ -25,9 +30,9 @@
         @endif
     </div>
 
-    @if (filled(config('page-guide.decoration')))
-        <div class="hidden h-full flex-shrink-0 overflow-hidden xl:block xl:rounded-br-2xl xl:rounded-tr-2xl">
-            <x-dynamic-component :component="config('page-guide.decoration')" class="h-full w-full object-cover" />
+    @if (filled($decoration))
+        <div class="hidden h-full flex-shrink-0 overflow-hidden xl:block xl:rounded-tr-2xl xl:rounded-br-2xl">
+            <x-dynamic-component :component="$decoration" class="h-full w-full object-cover" />
         </div>
     @endif
 </div>

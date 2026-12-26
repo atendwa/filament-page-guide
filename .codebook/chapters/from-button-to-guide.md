@@ -25,20 +25,21 @@ focus: View::file
 
 The view gets no data from the page. A guide that needs some overrides `pageGuideContent()` and returns its own view with data.
 
-## Footer and decoration are shared
+## Each panel has its own footer and decoration
 
 ```codebook
-show: src/Filament/PageGuidePlugin.php#PageGuidePlugin.footer
-focus: config([
+show: src/Filament/PageGuidePlugin.php#PageGuidePlugin.setting
+focus: array_key_exists
 ```
 
-The plugin writes into the configuration, not into itself. With two panels, both write the same setting and **the last one wins for both**. A footer
-for each panel would need another way to store it.
+The plugin keeps what it was told, and the guide asks the plugin of the current panel. Only what that plugin was never told comes from the config. So
+`decoration(null)` means no decoration, also when the config has one. Never write into `config()` from the plugin: two panels would share one setting, and
+the last one would win for both.
 
 ```quiz
-ask: Two panels each call `footer()` with their own text. What do people see?
-right: The same footer in both panels: the one that was set last
-wrong: Each panel shows its own footer
-wrong: Both texts, one under the other
-why: The text goes into the setting `page-guide.footer`, and there is only one.
+ask: The config names a decoration, and a panel calls `decoration(null)`. What do people see in that panel?
+right: No decoration
+wrong: The decoration of the config
+wrong: An error, because null is not a component
+why: The plugin was told something, even if it is nothing, and that wins over the config.
 ```

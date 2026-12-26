@@ -22,7 +22,7 @@ There is no database, no route and no setting that must be made. Keep it that wa
 ```bash
 composer install
 npm install          # only to change the style
-composer quality     # Pint, Rector, PHPStan and Pest
+composer quality     # Pint, Rector, Sloppy, PHPStan and Pest
 ```
 
 The tests take a few seconds and need no application. To see it on a real page, install the folder in a Filament app as a Composer `path` repository.

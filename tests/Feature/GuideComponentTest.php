@@ -42,6 +42,18 @@ it('keeps the settings of two panels apart', function (): void {
         ->and(guideOn('office', $office))->toContain('The office');
 });
 
+it('adds up what is set when another plugin already registered it on the panel', function (): void {
+    $panel = Panel::make()->id('admin')
+        ->plugin(PageGuidePlugin::make()->footer(['First'])->decoration('guides::decoration'))
+        ->plugin(PageGuidePlugin::make()->footer(['Second']));
+
+    Filament::setCurrentPanel($panel);
+
+    expect(View::file(__DIR__ . '/../views/widgets.blade.php')->render())->toContain('Second')
+        ->toContain('data-test="decoration"')
+        ->not->toContain('First');
+});
+
 it('uses the config for what the plugin does not set', function (): void {
     config()->set('page-guide', ['footer' => ['From the config'], 'decoration' => 'guides::decoration']);
 

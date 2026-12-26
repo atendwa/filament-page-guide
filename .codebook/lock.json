@@ -9,8 +9,8 @@
       "code": "    protected function resolvePageGuideView(): ?ViewContract\n    {\n        if ($this->isMissingPageGuide()) {\n            return null;\n        }\n\n        return View::file(View::getFinder()->find((string) $this->getPageGuide()));\n    }"
     },
     "src/Filament/PageGuidePlugin.php#PageGuidePlugin.setting": {
-      "hash": "c539d8f64892387e",
-      "code": "    public static function setting(string $key): mixed\n    {\n        $panel = Filament::getCurrentPanel();\n        $plugin = $panel?->hasPlugin(self::ID) ? $panel->getPlugin(self::ID) : null;\n        $settings = $plugin instanceof self ? $plugin->settings : [];\n\n        return array_key_exists($key, $settings) ? $settings[$key] : config(\"page-guide.{$key}\");\n    }"
+      "hash": "490e9b1116a881b3",
+      "code": "    public static function setting(string $key): mixed\n    {\n        $settings = self::settingsOf(Filament::getCurrentPanel());\n\n        return array_key_exists($key, $settings) ? $settings[$key] : config(\"page-guide.{$key}\");\n    }"
     }
   },
   "traps": {

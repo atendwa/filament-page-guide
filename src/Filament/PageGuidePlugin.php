@@ -33,9 +33,7 @@ class PageGuidePlugin implements Plugin
 
     public static function setting(string $key): mixed
     {
-        $panel = Filament::getCurrentPanel();
-        $plugin = $panel?->hasPlugin(self::ID) ? $panel->getPlugin(self::ID) : null;
-        $settings = $plugin instanceof self ? $plugin->settings : [];
+        $settings = self::settingsOf(Filament::getCurrentPanel());
 
         return array_key_exists($key, $settings) ? $settings[$key] : config("page-guide.{$key}");
     }
@@ -64,6 +62,8 @@ class PageGuidePlugin implements Plugin
 
     public function register(Panel $panel): void
     {
+        $this->settings += self::settingsOf($panel);
+
         if (filled(FilamentAsset::getStyles([self::PACKAGE]))) {
             return;
         }
@@ -77,4 +77,14 @@ class PageGuidePlugin implements Plugin
     }
 
     public function boot(Panel $panel): void {}
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function settingsOf(?Panel $panel): array
+    {
+        $plugin = $panel?->hasPlugin(self::ID) ? $panel->getPlugin(self::ID) : null;
+
+        return $plugin instanceof self ? $plugin->settings : [];
+    }
 }

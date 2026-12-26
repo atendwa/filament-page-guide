@@ -36,6 +36,8 @@ The plugin keeps what it was told, and the guide asks the plugin of the current 
 `decoration(null)` means no decoration, also when the config has one. Never write into `config()` from the plugin: two panels would share one setting, and
 the last one would win for both.
 
+A plugin of another package may register this one on the same panel first. The later one then takes over what it does not set itself.
+
 ```quiz
 ask: The config names a decoration, and a panel calls `decoration(null)`. What do people see in that panel?
 right: No decoration

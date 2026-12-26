@@ -1,17 +1,22 @@
-# Page Guide for Filament
+# atendwa/filament-page-guide
 
-[![Latest version](https://img.shields.io/packagist/v/atendwa/filament-page-guide?label=version)](https://packagist.org/packages/atendwa/filament-page-guide)
-[![Tests](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml/badge.svg)](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml)
-[![License](https://img.shields.io/packagist/l/atendwa/filament-page-guide)](LICENSE.md)
+[![PHP](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/php?label=php&color=777BB4)](https://packagist.org/packages/atendwa/filament-page-guide)
+[![Laravel](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/illuminate%2Fsupport?label=laravel&color=FF2D20)](https://packagist.org/packages/atendwa/filament-page-guide)
+[![Filament](https://img.shields.io/packagist/dependency-v/atendwa/filament-page-guide/filament%2Ffilament?label=filament&color=FDAE4B)](https://packagist.org/packages/atendwa/filament-page-guide)
+[![Release](https://img.shields.io/packagist/v/atendwa/filament-page-guide?label=release&color=007EC6)](https://packagist.org/packages/atendwa/filament-page-guide)
+[![License](https://img.shields.io/packagist/l/atendwa/filament-page-guide?label=license&color=97CA00)](https://github.com/atendwa/filament-page-guide/blob/develop/LICENSE.md)
+[![Tests](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml/badge.svg?branch=develop)](https://github.com/atendwa/filament-page-guide/actions/workflows/tests.yml)
+[![Quality](https://github.com/atendwa/filament-page-guide/actions/workflows/quality.yml/badge.svg?branch=develop)](https://github.com/atendwa/filament-page-guide/actions/workflows/quality.yml)
 
-Adds a **Guide** button to Filament pages. It opens a modal with a Blade view of yours that explains the page. The button
-is hidden on pages that have no guide.
+Adds a Guide button to Filament pages, which opens a Blade view of yours that explains the page. Pages without a guide show no button.
 
 ![A guide open over a Filament page](https://raw.githubusercontent.com/atendwa/filament-page-guide/develop/art/guide.jpg)
 
 ## Requirements
 
-PHP 8.3, Laravel 12 or 13, Filament 5.
+- PHP 8.3 or newer
+- Laravel 12 or 13
+- Filament 5.12.1 or newer
 
 ## Installation
 
@@ -29,6 +34,31 @@ $panel->plugin(PageGuidePlugin::make());
 
 The stylesheet is published with Filament's own assets. If your app does not run `php artisan filament:upgrade` after
 Composer updates, run `php artisan filament:assets`. A custom theme is not needed.
+
+## Configuration
+
+Nothing has to be set. The plugin can add two things to every guide of its panel:
+
+```php
+PageGuidePlugin::make()
+    ->footer(['Need more help?', 'support@example.com'])
+    ->decoration('components.guide-artwork');
+```
+
+- `footer()`: lines shown under every guide. The first is emphasised.
+- `decoration()`: a Blade component shown beside the guide on large screens. It receives a `class` that fills the space.
+
+`config/page-guide.php` sets both for panels whose plugin does not:
+
+```bash
+php artisan vendor:publish --tag=page-guide-config
+```
+
+### Labels and translations
+
+```bash
+php artisan vendor:publish --tag=page-guide-translations
+```
 
 ## Usage
 
@@ -70,48 +100,27 @@ Write the guide in `resources/views/guides/orders.blade.php`:
 
 Headings, lists, links and tables are styled for you, in light and dark mode.
 
-## Configuration
+No button? Then the view that `getPageGuide()` names does not exist. `isMissingPageGuide()` tells you in a test.
 
-### Every guide
-
-```php
-PageGuidePlugin::make()
-    ->footer(['Need more help?', 'support@example.com'])
-    ->decoration('components.guide-artwork');
-```
-
-- `footer()`: lines shown under every guide. The first is emphasised.
-- `decoration()`: a Blade component shown beside the guide on large screens. It receives a `class` that fills the space.
-
-Both are shared by all panels. They can also be set in `config/page-guide.php`:
-
-```bash
-php artisan vendor:publish --tag=page-guide-config
-```
-
-### One page
+### Change one page
 
 Override these methods on the page:
 
 | Method | Default |
 |---|---|
 | `pageGuideHeading()` | the page heading followed by "Guide" |
-| `pageGuideIcon()` | `heroicon-o-book-open` |
+| `pageGuideIcon()` | `heroicon-o-book-open`, on the button and in the modal |
 | `pageGuideWidth()` | `Width::Screen` |
 | `pageGuideContent()` | the view named by `getPageGuide()` |
-
-### Labels and translations
-
-```bash
-php artisan vendor:publish --tag=page-guide-translations
-```
 
 ## Testing
 
 ```bash
 composer install
-composer quality   # Pint, Rector, PHPStan and Pest
+composer quality
 ```
+
+How it works inside is in the [Codebook](https://github.com/atendwa/filament-page-guide/tree/develop/.codebook/chapters).
 
 ## Changelog
 

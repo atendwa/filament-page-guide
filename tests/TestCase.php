@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Atendwa\PageGuide\Tests;
 
 use Atendwa\PageGuide\PageGuideServiceProvider;
+use Atendwa\PageGuide\Tests\Fixtures\OfficePanel;
+use Atendwa\PageGuide\Tests\Fixtures\ShopPanel;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
 use Filament\Actions\ActionsServiceProvider;
@@ -35,6 +37,8 @@ abstract class TestCase extends Orchestra
     protected function setUp(): void
     {
         parent::setUp();
+
+        config()->set('app.key', 'base64:' . base64_encode(str_repeat('a', 32)));
 
         Blade::anonymousComponentPath(__DIR__ . '/views', 'guides');
         View::addNamespace('guides', __DIR__ . '/views');
@@ -70,6 +74,8 @@ abstract class TestCase extends Orchestra
             WidgetsServiceProvider::class,
             TablesServiceProvider::class,
             FormsServiceProvider::class,
+            OfficePanel::class,
+            ShopPanel::class,
         ];
     }
 }

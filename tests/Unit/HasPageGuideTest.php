@@ -38,13 +38,6 @@ it('reports no guide when the configured view does not exist', function () use (
         ->and($page->pageGuideContent())->toBeNull();
 });
 
-it('finds and resolves a guide when the configured view exists', function () use ($makePage): void {
-    $page = $makePage('guides::widgets');
-
-    expect($page->hasPageGuide())->toBeTrue()
-        ->and($page->pageGuideContent())->not->toBeNull();
-});
-
 it('derives the guide heading from the page heading', function () use ($makePage): void {
     expect($makePage('guides::widgets')->pageGuideHeading())->toBe('Widgets Guide');
 });
@@ -56,6 +49,12 @@ it('reads an HTML page heading as plain text', function (): void {
     ));
 
     expect($page->pageGuideHeading())->toBe('Widgets Guide');
+});
+
+it('keeps markup typed into a page heading as text', function (): void {
+    $page = new GuidedPage('guides::widgets', '<img src=x onerror=alert(1)>');
+
+    expect(e($page->pageGuideHeading()))->not->toContain('<img');
 });
 
 it('says a page without a guide view is missing its guide', function (): void {

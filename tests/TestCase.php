@@ -66,7 +66,6 @@ abstract class TestCase extends Orchestra
             BladeIconsServiceProvider::class,
             InfolistsServiceProvider::class,
             PageGuideServiceProvider::class,
-            LivewireServiceProvider::class,
             FilamentServiceProvider::class,
             SupportServiceProvider::class,
             SchemasServiceProvider::class,
@@ -76,6 +75,7 @@ abstract class TestCase extends Orchestra
             FormsServiceProvider::class,
             OfficePanel::class,
             ShopPanel::class,
+            LivewireServiceProvider::class,
         ];
     }
 }

@@ -12,6 +12,10 @@
         "modal"
     ],
     "homepage": "https://github.com/atendwa/filament-page-guide",
+    "support": {
+        "issues": "https://github.com/atendwa/filament-page-guide/issues",
+        "source": "https://github.com/atendwa/filament-page-guide"
+    },
     "license": "MIT",
     "authors": [
         {

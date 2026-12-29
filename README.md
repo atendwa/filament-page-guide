@@ -10,6 +10,8 @@
 
 Adds a Guide button to Filament pages, which opens a Blade view of yours that explains the page. Pages without a guide show no button.
 
+<img class="filament-hidden" src="https://raw.githubusercontent.com/atendwa/filament-page-guide/develop/art/cover.jpg" alt="Page Guide for Filament">
+
 ![A guide open over a Filament page](https://raw.githubusercontent.com/atendwa/filament-page-guide/develop/art/guide.jpg)
 
 ## Requirements

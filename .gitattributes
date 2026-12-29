@@ -19,3 +19,4 @@
 /.codebook export-ignore
 /sloppy.php export-ignore
 /.sloppy-baseline.json export-ignore
+/SECURITY.md export-ignore
